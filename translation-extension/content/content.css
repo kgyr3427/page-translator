@@ -1,0 +1,65 @@
+.pt-translating::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 2147483647;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #4a90e2 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: pt-progress 1.2s linear infinite;
+  pointer-events: none;
+}
+@keyframes pt-progress {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.pt-translation {
+  display: block;
+  margin-top: 0.25em;
+  color: inherit;
+  font-size: 0.95em;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+.pt-translation.pt-inline {
+  display: inline;
+  margin-top: 0;
+  margin-left: 0.25em;
+}
+.pt-translation.pt-pending {
+  opacity: 0.4;
+  font-style: italic;
+}
+.pt-translation.pt-error {
+  color: #c0392b;
+  opacity: 0.7;
+}
+.pt-restore-btn {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483647;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #1f2937;
+  color: #fff;
+  font-size: 13px;
+  font-family: system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  opacity: 0.85;
+  transition: opacity 0.15s ease;
+}
+.pt-restore-btn:hover {
+  opacity: 1;
+}
+html.pt-notranslate {
+}
